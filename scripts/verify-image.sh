@@ -35,10 +35,24 @@ echo "==> Version"
 docker run --rm --init --entrypoint hermes "${IMAGE}" --version
 
 echo "==> Doctor (non-interactive smoke)"
-docker run --rm --init \
+set +e
+DOCTOR_OUT="$(docker run --rm --init \
   -e HERMES_HOME=/tmp/hermes \
   -e HOME=/tmp \
   --entrypoint hermes \
-  "${IMAGE}" doctor
+  "${IMAGE}" doctor 2>&1)"
+DOCTOR_RC=$?
+set -e
+printf '%s\n' "${DOCTOR_OUT}"
+if ! grep -q 'No active security advisories' <<<"${DOCTOR_OUT}"; then
+  echo "Doctor did not confirm clean security advisories" >&2
+  exit 1
+fi
+if ! grep -q 'Python 3\.' <<<"${DOCTOR_OUT}"; then
+  echo "Doctor did not confirm a healthy Python runtime" >&2
+  exit 1
+fi
+# hermes doctor exits 1 when .env / API keys are unset; that is expected for a pin check.
+echo "    doctor exit=${DOCTOR_RC} (non-zero is OK without provider credentials)"
 
 echo "OK: ${IMAGE} matches ${EXPECTED_DIGEST}"
