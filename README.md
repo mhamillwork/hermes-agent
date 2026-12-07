@@ -43,12 +43,16 @@ helm upgrade --install hermes-agent \
 
 ## Offline / isolated network
 
-The image layers live under [`images/`](images/) (Git LFS):
+**Do not `docker load` a Git LFS pointer** — that produces `unexpected EOF`.
+Download the real archives from the release:
 
-- `images/hermes-agent-v0.23.3.oci.tar` — multi-arch OCI archive
-- `images/hermes-agent-v0.23.3.amd64.docker.tar` — `docker load` archive (amd64)
+https://github.com/mhamillwork/hermes-agent/releases/tag/v0.23.3-image
 
-See [`images/README.md`](images/README.md) for import steps.
+- `hermes-agent-v0.23.3.amd64.docker.tar` (~1.1GB) → `docker load`
+- `hermes-agent-v0.23.3.oci.tar` (~1.1GB) → multi-arch registry import
+
+Before loading, confirm size is ~1.1G (not ~130B) and run `sha256sum -c SHA256SUMS`.
+Details: [`images/README.md`](images/README.md).
 
 ## Layout
 
