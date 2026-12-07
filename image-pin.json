@@ -1,0 +1,21 @@
+{
+  "chart": {
+    "name": "hermes-agent",
+    "version": "1.30.0",
+    "oci": "oci://ghcr.io/jyje/hermes-agent-helm/hermes-agent",
+    "digest": "sha256:b84cbd4d19885e50afe0e3e271a8f08e5f328791de4c5c7a1e3f688219926311",
+    "defaultAppVersion": "v0.23.6"
+  },
+  "image": {
+    "repository": "nousresearch/hermes-agent",
+    "tag": "v0.23.3",
+    "digest": "sha256:3e9fe4c6ef36490f43aa0d0d80f9df64e9c92a576eee3042f1a97c8813c05355",
+    "platforms": {
+      "linux/amd64": "sha256:41468459379a943cf0a25a55589e230d244bd9f95b83cff5eca789470c892fac",
+      "linux/arm64": "sha256:2b8806377f7ad0b56176a79800515fe6b4a6e545c26b45f4ef402afd4155d00c"
+    },
+    "upstreamCommit": "caafe538",
+    "verifiedAt": "2026-12-07T15:51:00Z",
+    "verdict": "good"
+  }
+}

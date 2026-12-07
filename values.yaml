@@ -1,0 +1,20 @@
+# Hermes Agent deployment values
+# Chart: hermes-agent 1.30.0 (oci://ghcr.io/jyje/hermes-agent-helm/hermes-agent)
+# Image: nousresearch/hermes-agent:v0.23.3 (pinned; chart default AppVersion is v0.23.6)
+
+image:
+  repository: nousresearch/hermes-agent
+  # Verified multi-arch index digest:
+  #   sha256:3e9fe4c6ef36490f43aa0d0d80f9df64e9c92a576eee3042f1a97c8813c05355
+  # Platforms: linux/amd64, linux/arm64
+  # Upstream commit: caafe538
+  tag: v0.23.3
+  pullPolicy: IfNotPresent
+
+# Provide provider credentials at install time, for example:
+#   --set-string env.OPENAI_API_KEY='sk-...'
+# or fill keys below (prefer secrets / ExternalSecrets in production).
+env: {}
+
+# Optional: pause the workload until credentials are ready.
+# replicaCount: 0
