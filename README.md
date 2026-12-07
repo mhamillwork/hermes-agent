@@ -41,10 +41,20 @@ helm upgrade --install hermes-agent \
   --wait
 ```
 
+## Offline / isolated network
+
+The image layers live under [`images/`](images/) (Git LFS):
+
+- `images/hermes-agent-v0.23.3.oci.tar` — multi-arch OCI archive
+- `images/hermes-agent-v0.23.3.amd64.docker.tar` — `docker load` archive (amd64)
+
+See [`images/README.md`](images/README.md) for import steps.
+
 ## Layout
 
 ```
 image-pin.json             # machine-readable chart/image pin + digests
+images/                   # portable image archives (Git LFS) for air-gapped import
 values.yaml                 # image pin + deploy overrides
 docs/IMAGE_VERIFICATION.md  # pull/verify evidence for v0.23.3
 scripts/verify-image.sh     # digest + doctor re-check
